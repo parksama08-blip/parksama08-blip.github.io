@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘의 할인 딜 | 부풀린 정가 말고 진짜 할인만</title>
-<meta name="description" content="부풀린 정가 할인율은 빼고, 일반 판매가보다 실제로 저렴한 쿠팡 상품만 골라 모았어요.">
+<meta name="description" content="쿠팡 상품은 일반 판매가보다 실제로 저렴한 것만 골랐어요. 토스특가는 앱에서 최종 가격을 확인해주세요.">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:#f6f7f9; color:#191f28; }
@@ -43,7 +43,7 @@
 <body>
 <header>
   <div class="head-row"><h1>오늘의 할인 딜</h1><button id="share">공유하기</button></div>
-  <p class="sub">부풀린 정가 할인율은 빼고, 일반 판매가보다 실제로 싼 것만 골랐어요. 매일 아침 7시 30분, 쿠팡 가격 업데이트에 맞춰 새로 반영돼요 · <span id="today"></span> 확인</p>
+  <p class="sub">쿠팡 상품은 일반 판매가보다 실제로 싼 것만 골랐어요. 토스특가는 앱에서 최종 가격을 확인해주세요. 매일 아침 7시 30분, 쿠팡 가격 업데이트에 맞춰 새로 반영돼요 · <span id="today"></span> 확인</p>
 </header>
 <div class="notice"><p>이 게시물은 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 와우회원 기준이며 확인 시점 이후 변동될 수 있습니다.</p></div>
 <div class="controls">
@@ -134,11 +134,11 @@ function render() {
     <a class="card" href="${p.affiliateUrl}" target="_blank" rel="noopener sponsored">
       <div class="thumb">${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : p.emoji}</div>
       <div class="info">
-        ${p.price ? `<span class="badge">쿠팡 평소 판매가보다 ${off(p)}% 저렴</span>` : '<span class="badge">토스 선착순특가</span>'}${p.rocket ? '<span class="badge rocket">로켓배송</span>' : ''}
+        ${p.price ? `<span class="badge">쿠팡 평소 판매가보다 ${off(p)}% 저렴</span>` : '<span class="badge">토스특가</span>'}${p.rocket ? '<span class="badge rocket">로켓배송</span>' : ''}
         <p class="name">${p.name}</p>
         ${p.price ? `<div class="usual">쿠팡 평소 판매가 ${won(p.usualPrice)}</div>
         <div class="price"><span class="off">${off(p)}%</span>${won(p.price)}</div>
-        <div class="meta">${won(p.usualPrice-p.price)} 절약</div>` : '<div class="price">토스 앱에서 가격 확인</div><div class="meta">선착순특가 · 오늘 자정까지</div>'}
+        <div class="meta">${won(p.usualPrice-p.price)} 절약</div>` : '<div class="price">토스 앱에서 가격 확인</div><div class="meta">할인 여부는 앱 가격 기준</div>'}
       </div>
     </a>`).join("")
   : '<div class="empty">조건에 맞는 상품이 없어요</div>';
