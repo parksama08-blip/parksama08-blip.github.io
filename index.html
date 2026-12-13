@@ -45,7 +45,7 @@
   <div class="head-row"><h1>오늘의 할인 딜</h1><button id="share">공유하기</button></div>
   <p class="sub">부풀린 정가 할인율은 빼고, 일반 판매가보다 실제로 싼 것만 골랐어요. 매일 아침 7시 30분, 쿠팡 가격 업데이트에 맞춰 새로 반영돼요 · <span id="today"></span> 확인</p>
 </header>
-<div class="notice"><p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 와우회원 기준이며 확인 시점 이후 변동될 수 있습니다.</p></div>
+<div class="notice"><p>이 게시물은 쿠팡 파트너스 및 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 와우회원 기준이며 확인 시점 이후 변동될 수 있습니다.</p></div>
 <div class="controls">
   <input id="search" type="search" placeholder="상품 검색">
   <nav class="filters" id="filters"></nav>
@@ -63,6 +63,12 @@
 // 상품 추가/수정: 아래 목록에 항목을 넣으면 됩니다.
 // affiliateUrl에는 쿠팡 파트너스에서 발급한 제휴 링크를, image에는 상품 이미지 주소를 넣으세요.
 const PRODUCTS = [
+  { name:"[토스] 유한락스 욕실청소용, 900ml, 4개", emoji:"💙", image:"https://shopping.toss.im/live/temp/2026-11-11/8f6e06b7-b390-46d9-b174-e3289f831235.jpeg", category:"토스특가", usualPrice:0, price:0, rocket:false, affiliateUrl:"https://toss.shopping/_m/jqvU8hQh" },
+  { name:"[토스] 사리원 소불고기, 500g, 2팩", emoji:"💙", image:"https://shopping.toss.im/live/taca/ai/MDVkNWU3/QU9uMEFXT0h1WUhHdjlEeHJCNUFRNlg5WUlleDhDSWZBV1BDQ0QvT0R2UGk.png", category:"토스특가", usualPrice:0, price:0, rocket:false, affiliateUrl:"https://toss.shopping/_m/tK1eTBdz" },
+  { name:"[토스] 셰프초이스 동그랑땡, 2kg", emoji:"💙", image:"https://shopping.toss.im/live/temp/2026-07-01/c531b0a1-b43a-4e3b-9457-853e56f55bab.png", category:"토스특가", usualPrice:0, price:0, rocket:false, affiliateUrl:"https://toss.shopping/_m/vL7m7tK2" },
+  { name:"[토스] 숨 프리미엄 물티슈, 캡형, 100매, 10팩", emoji:"💙", image:"https://shopping.toss.im/live/taca/ai/ZTYzZjc1/ZjU2YmJtTmhNc3haT2RsalR3d2ViL2sxMmJQTkxHNW10cXl4Sm1ueDVwaz0.png", category:"토스특가", usualPrice:0, price:0, rocket:false, affiliateUrl:"https://toss.shopping/_m/5NVYFMX8" },
+  { name:"[토스] 산과들에 윤서의달밤, 30g, 20봉", emoji:"💙", image:"https://shopping.toss.im/live/temp/2026-08-07/d3842a8f-f17f-4c65-abcf-1abbd9080a7a.jpeg", category:"토스특가", usualPrice:0, price:0, rocket:false, affiliateUrl:"https://toss.shopping/_m/V5KtuGsb" },
+  { name:"[토스] 나누담 물받이 밀폐용기, 3L, 2개", emoji:"💙", image:"https://shopping.toss.im/live/taca/ai/YTg5NmYz/QVBzQ2xPazVxeHIranMrcU5lYm9qL2pTVkxXN05uUVQ2bG1JVC9kSGd5b0k.png", category:"토스특가", usualPrice:0, price:0, rocket:false, affiliateUrl:"https://toss.shopping/_m/lNRit5ez" },
   { name:"[반품-중] 유파 LED 무드램프 미니 가습기 AKH-13B, 블랙", emoji:"♻️", image:"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2019/11/11/12/8/a9a1ce41-32fe-4e64-8db5-754771c70b3a.jpg", category:"반품특가", usualPrice:6900, price:4080, rocket:true, affiliateUrl:"https://link.coupang.com/a/jrumYrehH2" },
   { name:"[반품-상] 일상공감 눌러꾹 슬라이서 마늘 다지기, 그레이, 2개", emoji:"♻️", image:"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/8ce8/16212e14193c136b2b6999f57bac0363d32ee4013aad8252e2a7b6263547.jpg", category:"반품특가", usualPrice:7610, price:3800, rocket:true, affiliateUrl:"https://link.coupang.com/a/jrum1u3i5Q" },
   { name:"[반품-최상] 잼먹 밥솥칸막이 6인용 MAX, 단품, 차콜", emoji:"♻️", image:"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/e268/0021b4af6d820bdf06699ea476a2752927d78f05f655138ab866d43f2cbf.jpg", category:"반품특가", usualPrice:23800, price:10350, rocket:true, affiliateUrl:"https://link.coupang.com/a/jrum4lifoy" },
@@ -100,7 +106,7 @@ const PRODUCTS = [
   { name:"네파 보온 방풍 패딩 넥워머, BLACK, 1개", emoji:"🛒", image:"https://thumbnail.coupangcdn.com/thumbnails/remote/292x292ex/image/retail/images/2026/10/21/11/6/60ff7cb4-ce79-4539-b436-03da60a32e6e.jpg", category:"패션", usualPrice:15000, price:7500, rocket:true, affiliateUrl:"https://link.coupang.com/a/jrhSMYIkHl" }
 ];
 const won = n => n.toLocaleString("ko-KR") + "원";
-const off = p => Math.round((1 - p.price / p.usualPrice) * 100);
+const off = p => p.price ? Math.round((1 - p.price / p.usualPrice) * 100) : 0;
 let current = "전체";
 document.getElementById("today").textContent =
   new Date().toLocaleDateString("ko-KR", { month:"long", day:"numeric" });
@@ -128,11 +134,11 @@ function render() {
     <a class="card" href="${p.affiliateUrl}" target="_blank" rel="noopener sponsored">
       <div class="thumb">${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : p.emoji}</div>
       <div class="info">
-        <span class="badge">쿠팡 평소 판매가보다 ${off(p)}% 저렴</span>${p.rocket ? '<span class="badge rocket">로켓배송</span>' : ''}
+        ${p.price ? `<span class="badge">쿠팡 평소 판매가보다 ${off(p)}% 저렴</span>` : '<span class="badge">토스 선착순특가</span>'}${p.rocket ? '<span class="badge rocket">로켓배송</span>' : ''}
         <p class="name">${p.name}</p>
-        <div class="usual">쿠팡 평소 판매가 ${won(p.usualPrice)}</div>
+        ${p.price ? `<div class="usual">쿠팡 평소 판매가 ${won(p.usualPrice)}</div>
         <div class="price"><span class="off">${off(p)}%</span>${won(p.price)}</div>
-        <div class="meta">${won(p.usualPrice-p.price)} 절약${p.sample ? ' · 샘플 데이터' : ''}</div>
+        <div class="meta">${won(p.usualPrice-p.price)} 절약</div>` : '<div class="price">토스 앱에서 가격 확인</div><div class="meta">선착순특가 · 오늘 자정까지</div>'}
       </div>
     </a>`).join("")
   : '<div class="empty">조건에 맞는 상품이 없어요</div>';
