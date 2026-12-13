@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 할인 딜</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:#f6f7f9; color:#191f28; }
+  header { position:sticky; top:0; background:#fff; padding:14px 16px 10px; border-bottom:1px solid #e5e8eb; z-index:10; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { font-size:13px; color:#6b7684; margin:0; }
+  .notice { background:#fff8e6; border-bottom:1px solid #f0e0b6; font-size:12px; line-height:1.5; padding:10px 16px; color:#7a5b00; }
+  .filters { display:flex; gap:8px; padding:12px 16px 4px; overflow-x:auto; }
+  .filters button { flex:0 0 auto; border:1px solid #d1d6db; background:#fff; border-radius:999px; padding:8px 14px; font-size:14px; cursor:pointer; }
+  .filters button.active { background:#191f28; color:#fff; border-color:#191f28; }
+  main { padding:12px 16px 32px; max-width:640px; margin:0 auto; }
+  .card { display:flex; gap:14px; background:#fff; border-radius:16px; padding:14px; margin-bottom:12px; text-decoration:none; color:inherit; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .thumb { flex:0 0 96px; width:96px; height:96px; border-radius:12px; background:linear-gradient(135deg,#dbeafe,#bfdbfe); display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .info { min-width:0; flex:1; }
+  .badge { display:inline-block; background:#fee2e2; color:#dc2626; font-size:12px; font-weight:700; border-radius:6px; padding:2px 7px; margin-bottom:6px; }
+  .name { font-size:15px; font-weight:600; line-height:1.4; margin:0 0 6px; }
+  .usual { font-size:13px; color:#8b95a1; text-decoration:line-through; }
+  .price { font-size:18px; font-weight:800; }
+  .price .off { color:#dc2626; margin-right:6px; }
+  .sample { font-size:11px; color:#b0b8c1; margin-top:4px; }
+  footer { padding:20px 16px 40px; font-size:12px; color:#8b95a1; line-height:1.6; max-width:640px; margin:0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>오늘의 할인 딜</h1>
+  <p class="sub">평소 시세보다 저렴한 것만 골랐어요</p>
+</header>
+<div class="notice">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격은 확인 시점 기준이며 변동될 수 있습니다.</div>
+<nav class="filters" id="filters"></nav>
+<main id="list"></main>
+<footer>상품 가격과 할인 정보는 각 상품 페이지에서 최종 확인해주세요.</footer>
+<script>
+// 상품 추가/수정: 아래 목록에 항목을 넣으면 됩니다.
+// affiliateUrl에는 쿠팡 파트너스에서 발급한 제휴 링크를 넣으세요.
+const PRODUCTS = [
+  { name:"예시 상품 A (샘플)", emoji:"🧴", category:"생활", usualPrice:19900, price:9900, affiliateUrl:"https://www.coupang.com/", sample:true },
+  { name:"예시 상품 B (샘플)", emoji:"🍚", category:"식품", usualPrice:32900, price:18900, affiliateUrl:"https://www.coupang.com/", sample:true },
+  { name:"예시 상품 C (샘플)", emoji:"👶", category:"육아", usualPrice:45900, price:29900, affiliateUrl:"https://www.coupang.com/", sample:true },
+  { name:"예시 상품 D (샘플)", emoji:"🎧", category:"가전", usualPrice:129000, price:69900, affiliateUrl:"https://www.coupang.com/", sample:true }
+];
+const won = n => n.toLocaleString("ko-KR") + "원";
+const off = p => Math.round((1 - p.price / p.usualPrice) * 100);
+let current = "전체";
+function render() {
+  const cats = ["전체", ...new Set(PRODUCTS.map(p => p.category))];
+  document.getElementById("filters").innerHTML = cats.map(c =>
+    `<button class="${c===current?'active':''}" onclick="current='${c}';render()">${c}</button>`).join("");
+  const items = PRODUCTS.filter(p => current==="전체" || p.category===current)
+                        .sort((a,b) => off(b)-off(a));
+  document.getElementById("list").innerHTML = items.map(p => `
+    <a class="card" href="${p.affiliateUrl}" target="_blank" rel="noopener sponsored">
+      <div class="thumb">${p.emoji}</div>
+      <div class="info">
+        <span class="badge">평소보다 ${off(p)}% 저렴</span>
+        <p class="name">${p.name}</p>
+        <div class="usual">${won(p.usualPrice)}</div>
+        <div class="price"><span class="off">${off(p)}%</span>${won(p.price)}</div>
+        ${p.sample ? '<div class="sample">샘플 데이터입니다</div>' : ''}
+      </div>
+    </a>`).join("");
+}
+render();
+</script>
+</body>
+</html>
